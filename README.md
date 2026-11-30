@@ -166,7 +166,7 @@ Antes da apresentação, valide os 6 critérios técnicos utilizando o **Chrome 
 
 ---
 
-## 9. Glossário Rápido para a Apresentação
+## 9. Glossário Rápido
 
 * **Landing Page:** Site de página única desenhado com um objetivo claro (neste caso, ensinar o básico de código e convidar para o evento).
 * **HTML e Tags:** Linguagem que cria a estrutura da página por meio de etiquetas entre `< >` (como `<h1>` para título e `<p>` para parágrafo).
