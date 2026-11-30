@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-bs-theme="light">
+
+<head>
+  <!-- Metadados básicos e SEO (importantes para o Lighthouse) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="StartADS: Mini-Hackathon Estudantil de 2 horas para alunos do Ensino Médio (Seduc) escreverem sua primeira linha de código e conhecerem o curso de ADS.">
+  <title> StartADS | Hackathon Estudantil</title>
+
+  <!-- Fontes do Google (Plus Jakarta Sans para leitura e JetBrains Mono para código) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 via CDN (Layout responsivo mobile-first) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icones via CDN (Ícones vetoriais leves) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Biblioteca AOS via CDN (Obrigatória: animações ao rolar a página) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Nosso arquivo CSS separado -->
+  <link rel="stylesheet" href="css\style.css">
+</head>
+
+<body>
+  <!-- ===================================================================
+       1. CABEÇALHO (NAVBAR COM MENU HAMBURGER E BOTÃO DE TEMA)
+       =================================================================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" aria-label="Navegação principal">
+      <div class="container">
+        <!-- Logo do evento -->
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold logo-texto" href="#inicio">
+          <span class="logo-icone" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+          <span>Start<span class="texto-destaque">ADS</span></span>
+        </a>
+
+        <!-- Botão de Tema Claro/Escuro + Menu Hamburger no celular -->
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button id="btnTema" type="button"
+            class="btn btn-sm btn-secundario d-inline-flex align-items-center gap-2 px-3 py-2"
+            aria-label="Alternar entre tema claro e escuro">
+            <i id="iconeTema" class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+            <span id="textoTema" class="d-none d-sm-inline small">Escuro</span>
+          </button>
+
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Links das seções -->
+        <div class="collapse navbar-collapse order-lg-2" id="menuPrincipal">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cronograma">Cronograma 2h</a></li>
+            <li class="nav-item"><a class="nav-link" href="#laboratorio">Teste seu Código</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre-ads">O que é ADS?</a></li>
+            <li class="nav-item"><a class="nav-link" href="#inscricao">Inscreva-se</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         2. HERO SECTION (CAPA DE IMPACTO + BOTÕES CTA)
+         ================================================================= -->
+    <section id="inicio" class="secao-hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Texto principal e botões -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <span class="etiqueta-evento mb-3">
+              <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+              Mini-Hackathon Estudantil
+            </span>
+
+            <h1 class="display-5 fw-bold lh-sm mb-3">
+              Escreva sua <span class="texto-destaque">primeira linha de código</span> em apenas 2 horas.
+            </h1>
+
+            <p class="lead texto-suave mb-4">
+              Nunca programou antes? Perfeito! O <strong>StartADS</strong> foi criado para alunos do Ensino Médio
+              (Seduc) aprenderem o básico da programação na prática e descobrirem o curso de <strong>Análise e
+                Desenvolvimento de Sistemas</strong>.
+            </p>
+
+            <!-- Botões de Chamada para Ação (CTAs) -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="#laboratorio" class="btn btn-principal d-inline-flex align-items-center gap-2">
+                <i class="bi bi-terminal-fill" aria-hidden="true"></i>
+                Começar Missões de Código
+              </a>
+              <a href="#inscricao" class="btn btn-secundario d-inline-flex align-items-center gap-2">
+                <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
+                Garantir Minha Vaga
+              </a>
+            </div>
+
+            <div class="d-flex flex-wrap gap-4 small texto-suave fw-medium">
+              <span><i class="bi bi-check-circle-fill text-success me-1"></i> Não precisa saber programar</span>
+              <span><i class="bi bi-check-circle-fill text-success me-1"></i> 100% prático</span>
+              <span><i class="bi bi-check-circle-fill text-success me-1"></i> Com mentores de ADS</span>
+            </div>
+          </div>
+
+          <!-- Exemplo visual de código na capa -->
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+            <div class="janela-codigo">
+              <div class="janela-topo">
+                <div class="bolinhas" aria-hidden="true">
+                  <span class="bolinha bg-danger"></span>
+                  <span class="bolinha bg-warning"></span>
+                  <span class="bolinha bg-success"></span>
+                </div>
+                <span class="font-mono small text-secondary">primeiro-codigo.js</span>
+                <span class="badge bg-success bg-opacity-25 text-success font-mono">Exemplo</span>
+              </div>
+
+              <div class="p-4 font-mono small lh-lg">
+                <div class="cor-comentario">// Tudo começa com uma linha simples:</div>
+                <div><span class="cor-palavra">let</span> aluno = <span class="cor-texto">"Você"</span>;</div>
+                <div><span class="cor-palavra">let</span> tempoEvento = <span class="cor-numero">2</span>; <span
+                    class="cor-comentario">// horas</span></div>
+                <br>
+                <div><span class="cor-palavra">if</span> (tempoEvento === <span class="cor-numero">2</span>) {</div>
+                <div class="ps-3">console.log(<span class="cor-texto">"Parabéns! Você programou!"</span>);</div>
+                <div>}</div>
+                <br>
+                <div class="saida-terminal p-3 rounded-3">
+                  <span class="text-success fw-semibold">&gt; Resultado:</span>
+                  <span class="text-white"> Parabéns! Você programou!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. CRONOGRAMA EXPRESS (2 HORAS DIVIDIDAS EM 3 ETAPAS)
+         ================================================================= -->
+    <section id="cronograma" class="py-5 secao-alternada">
+      <div class="container py-3">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-2">Roteiro do Dia</span>
+          <h2 class="fw-bold mb-2">Cronograma Express: 2 Horas na Prática</h2>
+          <p class="texto-suave mb-0">
+            Um evento rápido, dinâmico e sem enrolação para você sair com seu primeiro projeto funcionando.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Etapa 1 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="50">
+            <article class="cartao-base cartao-animado p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="caixa-icone"><i class="bi bi-puzzle-fill" aria-hidden="true"></i></div>
+                <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-pill">
+                  30 minutos
+                </span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">1. Lógica Sem Mistério</h3>
+              <p class="texto-suave small mb-3 flex-grow-1">
+                Você vai descobrir que programar é como montar uma receita passo a passo. Explicamos o básico de HTML,
+                CSS e lógica de forma leve e visual.
+              </p>
+              <div class="pt-3 border-top small fw-semibold borda-suave">
+                <i class="bi bi-stars text-warning me-1"></i> Linguagem simples para iniciantes
+              </div>
+            </article>
+          </div>
+
+          <!-- Etapa 2 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+            <article class="cartao-base cartao-animado p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="caixa-icone icone-verde"><i class="bi bi-laptop-fill" aria-hidden="true"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill">
+                  1 hora
+                </span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">2. Mão na Massa com Mentores</h3>
+              <p class="texto-suave small mb-3 flex-grow-1">
+                Com ajuda dos alunos de ADS ao seu lado, você vai editar códigos reais e personalizar sua primeira
+                página interativa direto no navegador.
+              </p>
+              <div class="pt-3 border-top small fw-semibold borda-suave">
+                <i class="bi bi-people-fill text-success me-1"></i> Ajuda individual o tempo todo
+              </div>
+            </article>
+          </div>
+
+          <!-- Etapa 3 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
+            <article class="cartao-base cartao-animado p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="caixa-icone icone-azul"><i class="bi bi-trophy-fill" aria-hidden="true"></i></div>
+                <span class="badge bg-info bg-opacity-10 text-info fw-bold px-3 py-2 rounded-pill">
+                  30 minutos
+                </span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">3. Demonstração & Carreira ADS</h3>
+              <p class="texto-suave small mb-3 flex-grow-1">
+                Hora de mostrar o resultado na tela e bater um papo aberto sobre como funciona o curso de ADS, mercado
+                de trabalho e oportunidades em TI.
+              </p>
+              <div class="pt-3 border-top small fw-semibold borda-suave">
+                <i class="bi bi-chat-dots-fill text-info me-1"></i> Tire todas as dúvidas sobre o curso
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. LABORATÓRIO INTERATIVO POR MISSÕES (HTML -> CSS -> JS -> RESUMO)
+         Cada etapa muda automaticamente para a próxima e explica o código!
+         ================================================================= -->
+    <section id="laboratorio" class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-4" data-aos="fade-up">
+          <span class="badge rounded-pill text-bg-success px-3 py-2 mb-2">Aprenda Fazendo</span>
+          <h2 class="fw-bold mb-2">Laboratório: 3 Missões para Criar seu Mini-Site</h2>
+          <p class="texto-suave mb-0">
+            Complete uma missão de cada vez. A cada alteração, o site explica o que você fez e libera a próxima etapa!
+          </p>
+        </div>
+
+        <!-- Barra de Progresso das Missões (também clicável para revisar etapas) -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" data-aos="fade-up">
+          <button id="indicadorPasso1" type="button" class="btn btn-sm passo-indicador ativo">
+            1. HTML (Estrutura)
+          </button>
+          <button id="indicadorPasso2" type="button" class="btn btn-sm passo-indicador">
+            2. CSS (Estilo)
+          </button>
+          <button id="indicadorPasso3" type="button" class="btn btn-sm passo-indicador">
+            3. JavaScript (Ação)
+          </button>
+          <button id="indicadorPasso4" type="button" class="btn btn-sm passo-indicador">
+            4. Resumo Final
+          </button>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- COLUNA ESQUERDA: Missão Atual + Explicação Didática -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="cartao-base p-4 h-100 d-flex flex-column">
+
+              <!-- ==================== MISSÃO 1: HTML ==================== -->
+              <div id="passo1">
+                <span class="badge bg-info bg-opacity-25 text-info mb-2">Missão 1 de 3 • HTML</span>
+                <h3 class="h5 fw-bold mb-2">Crie o texto usando Tags HTML</h3>
+
+                <!-- Mini explicação inicial sobre HTML e Tags -->
+                <div class="caixa-teoria p-3 rounded-3 mb-3 small">
+                  <p class="mb-1">
+                    <strong>O que é HTML?</strong> É a linguagem que cria a <strong>estrutura</strong> (o esqueleto) de
+                    uma página: títulos, textos, imagens e botões.
+                  </p>
+                  <p class="mb-0">
+                    <strong>O que é uma Tag?</strong> São etiquetas escritas entre <code>&lt; &gt;</code> que avisam o
+                    navegador o que cada elemento é. Ex: <code>&lt;h1&gt;</code> cria um título grande e
+                    <code>&lt;p&gt;</code> cria um parágrafo.
+                  </p>
+                </div>
+
+                <!-- Campos que o aluno edita -->
+                <div class="mb-3">
+                  <label for="inputTitulo" class="form-label fw-semibold small">
+                    Edite a tag <code>&lt;h1&gt;</code> (Título principal):
+                  </label>
+                  <input type="text" id="inputTitulo" class="form-control" value="Olá, Mundo! Meu primeiro site"
+                    maxlength="45">
+                </div>
+
+                <div class="mb-3">
+                  <label for="inputSubtitulo" class="form-label fw-semibold small">
+                    Edite a tag <code>&lt;p&gt;</code> (Parágrafo de texto):
+                  </label>
+                  <input type="text" id="inputSubtitulo" class="form-control" value="Estou aprendendo ADS na prática!"
+                    maxlength="70">
+                </div>
+
+                <!-- Explicação dinâmica do que o aluno acabou de fazer -->
+                <div id="explicacaoPasso1" class="caixa-didatica p-3 rounded-3 small mb-4"></div>
+
+                <!-- Botão para avançar para a próxima atividade -->
+                <button id="btnIrPasso2" type="button" class="btn btn-principal w-100">
+                  Concluir Missão 1 e ir para CSS <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+
+              <!-- ==================== MISSÃO 2: CSS ==================== -->
+              <div id="passo2" class="d-none">
+                <span class="badge bg-primary bg-opacity-25 text-primary mb-2">Missão 2 de 3 • CSS</span>
+                <h3 class="h5 fw-bold mb-2">Deixe o botão bonito com CSS</h3>
+
+                <!-- Mini explicação inicial sobre CSS -->
+                <div class="caixa-teoria p-3 rounded-3 mb-3 small">
+                  <p class="mb-1">
+                    <strong>O que é CSS?</strong> É a linguagem que cuida do <strong>visual</strong> ("a roupa do
+                    site"): cores, fontes, tamanhos e bordas.
+                  </p>
+                  <p class="mb-0">
+                    <strong>Como funciona?</strong> Escolhemos um elemento (como <code>button</code>) e damos a ele uma
+                    <strong>propriedade</strong> (ex: <code>background-color</code>) e um <strong>valor</strong> (ex: a
+                    cor).
+                  </p>
+                </div>
+
+                <!-- Escolha da cor (background-color) -->
+                <div class="mb-3">
+                  <span class="form-label fw-semibold small d-block">
+                    Escolha a cor de fundo (<code>background-color</code>):
+                  </span>
+                  <div class="d-flex gap-2 mt-1">
+                    <button type="button" class="cor-opcao ativa" style="background-color: #4f46e5;" data-cor="#4f46e5"
+                      data-nome="Roxo Tech" aria-label="Cor Roxo Tech"></button>
+                    <button type="button" class="cor-opcao" style="background-color: #10b981;" data-cor="#10b981"
+                      data-nome="Verde Matrix" aria-label="Cor Verde Matrix"></button>
+                    <button type="button" class="cor-opcao" style="background-color: #0ea5e9;" data-cor="#0ea5e9"
+                      data-nome="Azul Cyber" aria-label="Cor Azul Cyber"></button>
+                    <button type="button" class="cor-opcao" style="background-color: #f97316;" data-cor="#f97316"
+                      data-nome="Laranja Criativo" aria-label="Cor Laranja Criativo"></button>
+                    <button type="button" class="cor-opcao" style="background-color: #ec4899;" data-cor="#ec4899"
+                      data-nome="Rosa Neon" aria-label="Cor Rosa Neon"></button>
+                  </div>
+                </div>
+
+                <!-- Escolha do arredondamento (border-radius) -->
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between">
+                    <label for="inputBorda" class="form-label fw-semibold small mb-1">
+                      Arredonde os cantos (<code>border-radius</code>):
+                    </label>
+                    <span id="valorBorda" class="font-mono small texto-suave">12px</span>
+                  </div>
+                  <input type="range" id="inputBorda" class="form-range" min="0" max="30" value="12">
+                </div>
+
+                <!-- Explicação dinâmica do CSS -->
+                <div id="explicacaoPasso2" class="caixa-didatica p-3 rounded-3 small mb-4"></div>
+
+                <!-- Botões de navegação entre missões -->
+                <div class="d-flex gap-2">
+                  <button id="btnVoltarPasso1" type="button" class="btn btn-secundario">
+                    <i class="bi bi-arrow-left"></i> Voltar
+                  </button>
+                  <button id="btnIrPasso3" type="button" class="btn btn-principal flex-grow-1">
+                    Concluir Missão 2 e ir para JS <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ==================== MISSÃO 3: JAVASCRIPT ==================== -->
+              <div id="passo3" class="d-none">
+                <span class="badge bg-warning bg-opacity-25 text-warning mb-2">Missão 3 de 3 • JavaScript</span>
+                <h3 class="h5 fw-bold mb-2">Dê vida ao botão com JavaScript</h3>
+
+                <!-- Mini explicação inicial sobre JS -->
+                <div class="caixa-teoria p-3 rounded-3 mb-3 small">
+                  <p class="mb-1">
+                    <strong>O que é JavaScript (JS)?</strong> É o <strong>cérebro</strong> do site. Ele reage a cliques,
+                    faz contas e toma decisões.
+                  </p>
+                  <p class="mb-0">
+                    <strong>Como funciona aqui?</strong> Guardamos seu nome e o total de cliques em
+                    <strong>variáveis</strong> (<code>let</code>) e usamos um <code>if</code> ("se") para comemorar
+                    quando você clicar 3 vezes!
+                  </p>
+                </div>
+
+                <!-- Campo da variável nome -->
+                <div class="mb-3">
+                  <label for="inputNomeDev" class="form-label fw-semibold small">
+                    Guarde seu nome na variável <code>let nome</code>:
+                  </label>
+                  <input type="text" id="inputNomeDev" class="form-control" value="Estudante" maxlength="25">
+                </div>
+
+                <!-- Instrução prática para testar o botão -->
+                <div class="alert alert-primary py-2 px-3 small mb-3" role="note">
+                  <i class="bi bi-hand-index-thumb-fill me-1"></i>
+                  <strong>Sua tarefa:</strong> clique <strong>3 vezes</strong> no botão colorido da tela ao lado para
+                  testar o código JavaScript!
+                </div>
+
+                <!-- Explicação dinâmica do JS -->
+                <div id="explicacaoPasso3" class="caixa-didatica p-3 rounded-3 small mb-4"></div>
+
+                <div class="d-flex gap-2">
+                  <button id="btnVoltarPasso2" type="button" class="btn btn-secundario">
+                    <i class="bi bi-arrow-left"></i> Voltar
+                  </button>
+                  <button id="btnFinalizarLab" type="button" class="btn btn-principal flex-grow-1">
+                    Ver Resumo Completo <i class="bi bi-check-lg ms-1"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ==================== ETAPA 4: RESUMO FINAL ==================== -->
+              <div id="passo4" class="d-none">
+                <span class="badge bg-success bg-opacity-25 text-success mb-2">Missões Concluídas!</span>
+                <h3 class="h5 fw-bold mb-2">
+                  Parabéns, <span id="nomeResumoFinal" class="texto-destaque">Estudante</span>!
+                </h3>
+                <p class="texto-suave small mb-3">
+                  Em poucos minutos você usou as <strong>3 tecnologias principais da Web</strong>. Olhe ao lado o código
+                  completo que você montou:
+                </p>
+
+                <!-- Resumo super didático das 3 tecnologias -->
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
+                  <li class="caixa-teoria p-3 rounded-3">
+                    <strong class="text-info">1. HTML (Esqueleto):</strong> Você criou o título
+                    (<code>&lt;h1&gt;</code>), o texto (<code>&lt;p&gt;</code>) e o botão (<code>&lt;button&gt;</code>).
+                  </li>
+                  <li class="caixa-teoria p-3 rounded-3">
+                    <strong class="text-primary">2. CSS (Visual):</strong> Você pintou o botão
+                    (<code>background-color</code>) e arredondou as bordas (<code>border-radius</code>).
+                  </li>
+                  <li class="caixa-teoria p-3 rounded-3">
+                    <strong class="text-warning">3. JavaScript (Cérebro):</strong> Você criou variáveis
+                    (<code>let</code>), contou cliques e usou lógica (<code>if</code>).
+                  </li>
+                </ul>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <button id="btnReiniciarLab" type="button" class="btn btn-secundario">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Refazer Missões
+                  </button>
+                  <a href="#inscricao" class="btn btn-principal flex-grow-1">
+                    Curti! Quero me inscrever no StartADS
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLUNA DIREITA: Preview Ao Vivo + Código Gerado -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="cartao-base p-4 h-100 d-flex flex-column gap-3">
+              <!-- Resultado na tela -->
+              <div>
+                <span class="small fw-bold text-uppercase texto-suave d-block mb-2">
+                  <i class="bi bi-eye-fill me-1 text-primary"></i>Resultado na Tela (Ao Vivo)
+                </span>
+
+                <div class="palco-preview text-center">
+                  <h4 id="previewTitulo" class="fw-bold mb-2">Olá, Mundo! Meu primeiro site</h4>
+                  <p id="previewSubtitulo" class="texto-suave small mb-3">Estou aprendendo ADS na prática!</p>
+
+                  <button id="previewBotao" type="button" class="btn text-white fw-bold px-4 py-2 border-0 shadow-sm"
+                    style="background-color: #4f46e5; border-radius: 12px;">
+                    <i class="bi bi-play-fill me-1"></i>Clique aqui!
+                  </button>
+
+                  <p id="previewStatusJS" class="small mt-3 mb-0 texto-suave">
+                    Dica: você está na Missão 1 (HTML). Edite os textos ao lado!
+                  </p>
+                </div>
+              </div>
+
+              <!-- Blocos de Código (mostra o código da missão atual ou todos no final) -->
+              <div class="janela-codigo mt-auto">
+                <div class="janela-topo py-2">
+                  <span class="font-mono small text-secondary">
+                    <i class="bi bi-braces me-1 text-info"></i>Seu código em tempo real
+                  </span>
+                </div>
+
+                <div class="p-3 font-mono small lh-base">
+                  <!-- Código HTML (Missão 1 e Resumo) -->
+                  <div id="blocoCodigo1">
+                    <div class="cor-comentario">&lt;!-- HTML: tags que criam o conteúdo --&gt;</div>
+                    <div><span class="cor-tag">&lt;h1&gt;</span><span id="codTitulo">Olá, Mundo! Meu primeiro
+                        site</span><span class="cor-tag">&lt;/h1&gt;</span></div>
+                    <div><span class="cor-tag">&lt;p&gt;</span><span id="codSubtitulo">Estou aprendendo ADS na
+                        prática!</span><span class="cor-tag">&lt;/p&gt;</span></div>
+                    <div><span class="cor-tag">&lt;button&gt;</span>Clique aqui!<span
+                        class="cor-tag">&lt;/button&gt;</span></div>
+                  </div>
+
+                  <!-- Código CSS (Missão 2 e Resumo) -->
+                  <div id="blocoCodigo2" class="d-none mt-2">
+                    <div class="cor-comentario">/* CSS: regras que mudam o visual do botão */</div>
+                    <div><span class="cor-atributo">button</span> {</div>
+                    <div class="ps-3"><span class="cor-atributo">background-color</span>: <span id="codCor"
+                        class="cor-texto">#4f46e5</span>;</div>
+                    <div class="ps-3"><span class="cor-atributo">border-radius</span>: <span id="codBorda"
+                        class="cor-numero">12px</span>;</div>
+                    <div>}</div>
+                  </div>
+
+                  <!-- Código JS (Missão 3 e Resumo) -->
+                  <div id="blocoCodigo3" class="d-none mt-2">
+                    <div class="cor-comentario">// JavaScript: variáveis e decisão ao clicar</div>
+                    <div><span class="cor-palavra">let</span> nome = <span class="cor-texto">"<span
+                          id="codNome">Estudante</span>"</span>;</div>
+                    <div><span class="cor-palavra">let</span> cliques = <span id="codCliques"
+                        class="cor-numero">0</span>;</div>
+                    <div><span class="cor-palavra">if</span> (cliques &gt;= <span class="cor-numero">3</span>) {</div>
+                    <div class="ps-3">mostrarMensagem(<span class="cor-texto">"Mandou bem, "</span> + nome);</div>
+                    <div>}</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. VITRINE "O QUE É ADS?"
+         ================================================================= -->
+    <section id="sobre-ads" class="py-5 secao-alternada">
+      <div class="container py-3">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="badge rounded-pill text-bg-info px-3 py-2 mb-2">Conheça o Curso</span>
+          <h2 class="fw-bold mb-2">O que é Análise e Desenvolvimento de Sistemas (ADS)?</h2>
+          <p class="texto-suave mb-0 mx-auto" style="max-width: 720px;">
+            É o curso superior que ensina você a planejar, programar e colocar no ar sistemas reais — como sites,
+            aplicativos de celular, sistemas de empresas e jogos.
+          </p>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+            <div class="cartao-base cartao-animado p-4 h-100">
+              <div class="caixa-icone mb-3"><i class="bi bi-globe2" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold">Sites & Apps</h3>
+              <p class="texto-suave small mb-0">
+                Criação de páginas e aplicativos modernos que funcionam bem tanto no celular quanto no computador.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="120">
+            <div class="cartao-base cartao-animado p-4 h-100">
+              <div class="caixa-icone icone-verde mb-3"><i class="bi bi-database-fill-gear" aria-hidden="true"></i>
+              </div>
+              <h3 class="h6 fw-bold">Bancos de Dados</h3>
+              <p class="texto-suave small mb-0">
+                Como guardar contas, mensagens, notas e pedidos com segurança e organização.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="190">
+            <div class="cartao-base cartao-animado p-4 h-100">
+              <div class="caixa-icone icone-azul mb-3"><i class="bi bi-cpu-fill" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold">Lógica & Tecnologia</h3>
+              <p class="texto-suave small mb-0">
+                Resolução de problemas reais usando linguagens de programação, nuvem e Inteligência Artificial.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="260">
+            <div class="cartao-base cartao-animado p-4 h-100">
+              <div class="caixa-icone icone-laranja mb-3"><i class="bi bi-people-fill" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold">Carreira em Alta</h3>
+              <p class="texto-suave small mb-0">
+                Curso rápido, prático e com grandes chances de estágio e trabalho em diversas empresas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. FORMULÁRIO DE INSCRIÇÃO / CAPTURA DE LEADS
+         ================================================================= -->
+    <section id="inscricao" class="py-5">
+      <div class="container py-3">
+        <div class="row justify-content-center">
+          <div class="col-lg-8" data-aos="fade-up">
+            <div class="cartao-base p-4 p-md-5">
+              <div class="text-center mb-4">
+                <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-2">Participe</span>
+                <h2 class="fw-bold mb-2">Inscreva-se no StartADS</h2>
+                <p class="texto-suave mb-0">
+                  Deixe seus dados para garantir participação no Mini-Hackathon de 2 horas.
+                </p>
+              </div>
+
+              <!-- Formulário validado pelo script.js -->
+              <form id="formInscricao" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="nome" class="form-label fw-semibold small">Nome completo *</label>
+                    <input type="text" class="form-control" id="nome" placeholder="Ex: João Silva" required>
+                    <div class="invalid-feedback">Digite seu nome completo.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contato" class="form-label fw-semibold small">E-mail ou WhatsApp *</label>
+                    <input type="text" class="form-control" id="contato" placeholder="Ex: joao@email.com" required>
+                    <div class="invalid-feedback">Informe um e-mail ou WhatsApp válido.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="experiencia" class="form-label fw-semibold small">Nível de experiência *</label>
+                    <select class="form-select" id="experiencia" required>
+                      <option value="" selected disabled>Escolha uma opção...</option>
+                      <option value="Nunca programei">Nunca programei na vida</option>
+                      <option value="Apenas curioso">Já vi vídeos, mas nunca tentei</option>
+                      <option value="Básico">Já testei algo básico</option>
+                    </select>
+                    <div class="invalid-feedback">Selecione seu nível de experiência.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="escola" class="form-label fw-semibold small">Escola / Série (Opcional)</label>
+                    <input type="text" class="form-control" id="escola" placeholder="Ex: 3º ano EM">
+                  </div>
+
+                  <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-principal w-100 py-3">
+                      <i class="bi bi-check2-circle me-2"></i>Confirmar Inscrição Gratuita
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Mensagem amigável exibida após enviar -->
+              <div id="mensagemSucesso" class="text-center py-4 d-none" role="status">
+                <div class="caixa-icone icone-verde mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.8rem;">
+                  <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-2">Inscrição confirmada, <span id="nomeConfirmado"
+                    class="texto-destaque"></span>!</h3>
+                <p class="texto-suave mb-4">
+                  Sua vaga no <strong>StartADS: Mini-Hackathon Estudantil</strong> está garantida. Nos vemos lá!
+                </p>
+                <button id="btnNovaInscricao" type="button" class="btn btn-secundario btn-sm">
+                  Fazer outra inscrição
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       7. RODAPÉ (FOOTER)
+       =================================================================== -->
+  <footer class="py-5 secao-alternada">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-5">
+          <div class="d-flex align-items-center gap-2 fw-bold fs-5 mb-2">
+            <span class="logo-icone" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+            <span>Start<span class="texto-destaque">ADS</span></span>
+          </div>
+          <p class="texto-suave small mb-0">
+            Landing Page educativa criada para apresentar lógica de programação e o curso de ADS para estudantes do
+            Ensino Médio (Seduc).
+          </p>
+        </div>
+
+        <div class="col-md-4">
+          <h4 class="h6 fw-bold mb-2">Navegação</h4>
+          <ul class="list-unstyled d-flex flex-wrap gap-3 small mb-0">
+            <li><a href="#inicio" class="text-decoration-none texto-suave">Início</a></li>
+            <li><a href="#cronograma" class="text-decoration-none texto-suave">Cronograma</a></li>
+            <li><a href="#laboratorio" class="text-decoration-none texto-suave">Laboratório</a></li>
+            <li><a href="#sobre-ads" class="text-decoration-none texto-suave">O que é ADS?</a></li>
+            <li><a href="#inscricao" class="text-decoration-none texto-suave">Inscrição</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-3 text-md-end">
+          <button id="btnGerenciarCookies" type="button" class="btn btn-sm btn-outline-secondary rounded-pill mb-2">
+            <i class="bi bi-cookie me-1"></i>Gerenciar Cookies
+          </button>
+        </div>
+      </div>
+
+      <hr class="my-4 borda-suave">
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small texto-suave">
+        <span>&copy; 2026 StartADS — Mini-Hackathon Estudantil.</span>
+        <span>Feito com HTML5, CSS3, JavaScript, Bootstrap 5 e AOS.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       8. BANNER FIXO DE AVISO DE COOKIES
+       =================================================================== -->
+  <aside id="bannerCookies" class="banner-cookies" role="dialog" aria-label="Aviso de Cookies">
+    <div class="row align-items-center g-3">
+      <div class="col-md-8">
+        <div class="d-flex align-items-start gap-3">
+          <i class="bi bi-cookie fs-2 text-warning flex-shrink-0" aria-hidden="true"></i>
+          <div>
+            <strong class="d-block mb-1">Este site utiliza Cookies</strong>
+            <p class="small texto-suave mb-0">
+              Usamos cookies reais no navegador para salvar sua preferência de <strong>Tema Claro ou Escuro</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 d-flex flex-wrap justify-content-md-end gap-2">
+        <button id="btnRecusarCookies" type="button" class="btn btn-sm btn-outline-secondary px-3 py-2">
+          Apenas Essenciais
+        </button>
+        <button id="btnAceitarCookies" type="button" class="btn btn-sm btn-principal px-3 py-2">
+          Aceitar Cookies
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Scripts externos (Bootstrap e AOS) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Nosso arquivo JavaScript separado -->
+  <script src="JS\script.js"></script>
+</body>
+
+</html>

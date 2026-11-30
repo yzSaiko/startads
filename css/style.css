@@ -1,0 +1,328 @@
+/* =====================================================================
+   1. VARIÁVEIS DE CORES (TEMA CLARO E TEMA ESCURO)
+   Usamos variáveis CSS (--nome) para trocar todas as cores de uma vez
+   quando o JavaScript muda o atributo data-theme no HTML.
+   ===================================================================== */
+:root,
+[data-theme="light"] {
+  --cor-fundo: #f8fafc;
+  --cor-cartao: #ffffff;
+  --cor-secao-alt: #f1f5f9;
+  --cor-texto: #0f172a;
+  --cor-texto-suave: #475569;
+  --cor-borda: #e2e8f0;
+  --cor-principal: #4f46e5;
+  --cor-principal-hover: #4338ca;
+  --cor-secundaria: #0ea5e9;
+  --cor-navbar: rgba(248, 250, 252, 0.92);
+  --cor-codigo-fundo: #0f172a;
+}
+
+[data-theme="dark"] {
+  --cor-fundo: #0b1120;
+  --cor-cartao: #111827;
+  --cor-secao-alt: #1e293b;
+  --cor-texto: #f8fafc;
+  --cor-texto-suave: #94a3b8;
+  --cor-borda: rgba(148, 163, 184, 0.22);
+  --cor-principal: #6366f1;
+  --cor-principal-hover: #818cf8;
+  --cor-secundaria: #38bdf8;
+  --cor-navbar: rgba(11, 17, 32, 0.92);
+  --cor-codigo-fundo: #020617;
+}
+
+/* =====================================================================
+   2. CONFIGURAÇÕES GERAIS E ROLAGEM SUAVE
+   ===================================================================== */
+html {
+  scroll-behavior: smooth; /* Faz os links do menu deslizarem suavemente */
+  scroll-padding-top: 84px; /* Evita que o topo fixo cubra o título da seção */
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden; /* Evita barra horizontal no celular com o AOS */
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.texto-suave {
+  color: var(--cor-texto-suave) !important;
+}
+
+.borda-suave {
+  border-color: var(--cor-borda) !important;
+}
+
+/* =====================================================================
+   3. CABEÇALHO (NAVBAR) E LOGO
+   ===================================================================== */
+.navbar-custom {
+  background-color: var(--cor-navbar);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.logo-texto {
+  color: var(--cor-texto);
+}
+
+.logo-icone {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-link {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.nav-link:hover {
+  color: var(--cor-principal);
+}
+
+/* =====================================================================
+   4. BOTÕES E SEÇÕES
+   ===================================================================== */
+.btn-principal {
+  background-color: var(--cor-principal);
+  border-color: var(--cor-principal);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 0.7rem 1.3rem;
+}
+
+.btn-principal:hover {
+  background-color: var(--cor-principal-hover);
+  border-color: var(--cor-principal-hover);
+  color: #ffffff;
+}
+
+.btn-secundario {
+  background-color: var(--cor-cartao);
+  border: 2px solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 0.68rem 1.3rem;
+}
+
+.btn-secundario:hover {
+  border-color: var(--cor-principal);
+  color: var(--cor-principal);
+}
+
+.secao-hero {
+  padding-top: 7.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.secao-alternada {
+  background-color: var(--cor-secao-alt);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.texto-destaque {
+  color: var(--cor-principal);
+}
+
+.etiqueta-evento {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-principal);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+}
+
+/* =====================================================================
+   5. CARTÕES, ÍCONES E JANELA DE CÓDIGO
+   ===================================================================== */
+.cartao-base {
+  background-color: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 18px;
+  box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.12);
+}
+
+.cartao-animado {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cartao-animado:hover {
+  transform: translateY(-5px);
+  border-color: var(--cor-principal);
+}
+
+.caixa-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background-color: rgba(79, 70, 229, 0.14);
+  color: var(--cor-principal);
+}
+
+.icone-verde {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.icone-azul {
+  background-color: rgba(14, 165, 233, 0.15);
+  color: #0ea5e9;
+}
+
+.icone-laranja {
+  background-color: rgba(249, 115, 22, 0.15);
+  color: #f97316;
+}
+
+/* Janela escura que simula um editor de código */
+.janela-codigo {
+  background-color: var(--cor-codigo-fundo);
+  color: #e2e8f0;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+
+.janela-topo {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bolinhas {
+  display: flex;
+  gap: 6px;
+}
+
+.bolinha {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.saida-terminal {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-left: 3px solid #10b981;
+}
+
+/* Cores simples para destacar o código */
+.cor-tag { color: #38bdf8; }
+.cor-atributo { color: #c084fc; }
+.cor-texto { color: #34d399; }
+.cor-palavra { color: #f472b6; }
+.cor-numero { color: #fbbf24; }
+.cor-comentario { color: #94a3b8; }
+
+/* =====================================================================
+   6. ESTILOS DO LABORATÓRIO INTERATIVO
+   ===================================================================== */
+.passo-indicador {
+  background-color: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+}
+
+.passo-indicador.ativo {
+  background-color: var(--cor-principal);
+  border-color: var(--cor-principal);
+  color: #ffffff;
+}
+
+.caixa-teoria {
+  background-color: var(--cor-secao-alt);
+  border: 1px solid var(--cor-borda);
+}
+
+.caixa-didatica {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-left: 4px solid #10b981;
+}
+
+.palco-preview {
+  background-color: var(--cor-secao-alt);
+  border: 2px dashed var(--cor-borda);
+  border-radius: 14px;
+  padding: 1.8rem 1.2rem;
+}
+
+.cor-opcao {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.cor-opcao.ativa {
+  border-color: var(--cor-texto);
+  transform: scale(1.1);
+}
+
+/* =====================================================================
+   7. FORMULÁRIOS E BANNER DE COOKIES
+   ===================================================================== */
+.form-control,
+.form-select {
+  background-color: var(--cor-fundo);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+  border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--cor-cartao);
+  border-color: var(--cor-principal);
+  color: var(--cor-texto);
+}
+
+.banner-cookies {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  z-index: 1080;
+  background-color: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  padding: 1.1rem 1.3rem;
+  display: none; /* O JavaScript mostra o banner se o cookie não existir */
+}
+
+.banner-cookies.visivel {
+  display: block;
+}
