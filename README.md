@@ -157,12 +157,12 @@ Em conformidade com as diretrizes do projeto, a Inteligência Artificial foi uti
 
 Antes da apresentação, valide os 6 critérios técnicos utilizando o **Chrome DevTools (`F12`)**:
 
-- [ ] **1. Responsividade (`Ctrl + Shift + M`):** Testar em resoluções de celular (iPhone/Pixel), tablet (iPad) e desktop, verificando o menu *hamburger* e a ausência de barra de rolagem horizontal.
-- [ ] **2. Visual e CSS (Aba `Elements`):** Inspecionar a tag `<html>` ao clicar no botão de tema e confirmar a mudança de `data-theme="light"` para `data-theme="dark"`.
-- [ ] **3. Erros de Scripts (Aba `Console`):** Recarregar a página (`F5`) e confirmar ausência de mensagens de erro em vermelho.
+- [X] **1. Responsividade (`Ctrl + Shift + M`):** Testar em resoluções de celular (iPhone/Pixel), tablet (iPad) e desktop, verificando o menu *hamburger* e a ausência de barra de rolagem horizontal.
+- [X] **2. Visual e CSS (Aba `Elements`):** Inspecionar a tag `<html>` ao clicar no botão de tema e confirmar a mudança de `data-theme="light"` para `data-theme="dark"`.
+- [X] **3. Erros de Scripts (Aba `Console`):** Recarregar a página (`F5`) e confirmar ausência de mensagens de erro em vermelho.
 - [ ] **4. Carregamento e Requisições (Aba `Network`):** Marcar *Disable cache*, recarregar (`F5`) e verificar status `200` para `index.html`, `style.css`, `script.js` e CDNs (Bootstrap, Icons, AOS e Google Fonts).
-- [ ] **5. Desempenho, Acessibilidade e SEO (Aba `Lighthouse`):** Executar auditoria em modo *Mobile* e *Desktop* para validar boas práticas e contraste.
-- [ ] **6. Cookies (Aba `Application > Storage > Cookies`):** Aceitar os cookies, alternar o tema e confirmar a presença dos registros `startads_cookies` e `startads_tema` com seus respectivos valores.
+- [X] **5. Desempenho, Acessibilidade e SEO (Aba `Lighthouse`):** Executar auditoria em modo *Mobile* e *Desktop* para validar boas práticas e contraste.
+- [X] **6. Cookies (Aba `Application > Storage > Cookies`):** Aceitar os cookies, alternar o tema e confirmar a presença dos registros `startads_cookies` e `startads_tema` com seus respectivos valores.
 
 ---
 
