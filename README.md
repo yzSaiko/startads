@@ -1,5 +1,9 @@
 # StartADS: Mini-Hackathon Estudantil — Documentação do Projeto
 
+## Acesse o site pelo celular
+
+<img src="qrcode.png" alt="QR Code para acessar o StartADS" width="220">
+
 ## 1. Visão Geral
 
 O **StartADS** é uma Landing Page interativa e educativa desenvolvida como projeto final de desenvolvimento web, com foco em apresentar o universo da programação e o curso superior de **Análise e Desenvolvimento de Sistemas (ADS)** para estudantes do Ensino Médio da rede **Seduc**.
